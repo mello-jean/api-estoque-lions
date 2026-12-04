@@ -5,5 +5,6 @@ export function hashPassword(password) {
 }
 
 export function compareHashedPassword(password, hashPassword) {
+    console.log(password, hashPassword);
     return bcrypt.compareSync(password, hashPassword);
 }
