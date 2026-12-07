@@ -10,7 +10,7 @@ async function buscaPorId(id) {
 
 // Função para ser utilizada no login
 async function buscaPorEmail(email) {
-    const query = await Usuario.findOne({ email: email.trim().toLowerCase() });
+    const query = await Usuario.findOne({ email: email.trim().toLowerCase() }).select("+senhaHash");
 
     return query;
 }
@@ -19,6 +19,6 @@ const UsuarioRepository = {
     criar, 
     buscaPorId,
     buscaPorEmail
-}
+};
 
 export default UsuarioRepository;
