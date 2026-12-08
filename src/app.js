@@ -5,6 +5,7 @@ import tratarErro from "./middlewares/erro.middleware.js";
 import { criarErro } from "./utils/criarErro.js";
 import AuthService from "./services/auth.service.js";
 import UsuarioService from "./services/usuario.service.js";
+import ProdutoService from "./services/produto.service.js";
 
 const app = express();
 
@@ -46,7 +47,30 @@ app.post("/login", async (req, res, next) => {
     }
 });
 
+// rota de produtos
+app.post("/produto", autenticar, async (req, res, next) => {
+    try {
+        const dados = req.body;
 
+        const produto = await ProdutoService.cadastrar(dados);
+
+        return res.status(201).json(produto);
+    } catch (error) {
+        console.error(error);
+        return next(error);
+    }
+});
+
+app.get("/produto", autenticar, async (req, res, next) => {
+    try {
+        const produtos = await ProdutoService.listar();
+        
+        return res.status(200).json(produtos);
+    } catch (error) {
+        console.error(error);
+        return next(error);
+    }
+});
 
 app.use(tratarErro);
 
