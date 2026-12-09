@@ -12,9 +12,14 @@ async function consultarPorId(id) {
     return await Produto.findById(id);
 }
 
+async function atualizarPorId(id, dados) {
+    return await Produto.findByIdAndUpdate(id, dados, { new: true, runValidators: true });
+}
+
 const ProdutoRepository = {
     cadastrar,
     consultar,
-    consultarPorId
+    consultarPorId,
+    atualizarPorId
 };
 export default ProdutoRepository;
