@@ -46,8 +46,16 @@ async function listar() {
     return await MovimentacaoRepository.listar();
 }
 
+async function buscarMovimentacaoPorProduto(produtoId) {
+
+    const movimentacoes = await MovimentacaoRepository.listarPorProduto(produtoId);
+
+    return movimentacoes;
+}
+
 const MovimentacaoService = {
     cadastrar,
-    listar
+    listar,
+    buscarMovimentacaoPorProduto
 };
 export default MovimentacaoService;

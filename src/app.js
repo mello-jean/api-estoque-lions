@@ -88,6 +88,19 @@ app.post("/movimentacao", autenticar, async (req, res, next) => {
     }
 });
 
+app.get("/movimentacao/produto/:id", autenticar, async (req, res, next) => {
+    try {
+        const id = req.params.id;
+
+        const movimentacoes = await MovimentacaoService.buscarMovimentacaoPorProduto(id);
+
+        return res.status(200).json(movimentacoes);
+    } catch (error) {
+        console.error(error);
+        return next(error);
+    }
+});
+
 app.use(tratarErro);
 
 export default app;
